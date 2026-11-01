@@ -18,7 +18,6 @@ const navigation = [
   "ClubSignin",
   "Tutorial",
   "QA",
-  "User_Agreement",
   "About_us",
 ];
 
