@@ -64,7 +64,7 @@ export default function Footer() {
     },
     {
       name: "Instagram",
-      link: "https://instagram.com",
+      link: "https://www.instagram.com/ark_all_um/",
       icon: Instagram
     },
     {
