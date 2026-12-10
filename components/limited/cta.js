@@ -50,7 +50,7 @@ const Cta = () => {
             <div className={"font-bold drop-shadow-md text-center mb-3"}>{t("Download")}</div>
             <div className="flex min-[901px]:flex-row max-[900px]:flex-col gap-2 ">
               {downloadBtnData.map((item, idx) => (
-                <Link href={item.link} target="_blank"><div className={`
+                <Link key={item.source || idx} href={item.link} target="_blank"><div className={`
                   flex flex-row 
                   min-[1026px]:w-[168px] max-[1025px]:w-[120px] gap-2 px-5 py-4 
                   text-md font-medium 

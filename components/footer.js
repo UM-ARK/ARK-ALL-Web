@@ -126,7 +126,7 @@ export default function Footer() {
               {`通訊方式`}
             </div>
             {contactData.map((item, index) => (
-              <div className={`grid grid-cols-2 gap-2 grid-cols-[0.3fr_0.9fr] text-gray-500 dark:text-gray-300 `}>
+              <div key={item.index || index} className={`grid grid-cols-2 gap-2 grid-cols-[0.3fr_0.9fr] text-gray-500 dark:text-gray-300 `}>
                 <div className={`items-top`}>
                   <div className={`flex flex-row items-center gap-2`}>
                     <item.icon className={`w-4 h-4`} />
@@ -150,6 +150,7 @@ export default function Footer() {
             <div className="flex mt-5 space-x-5 text-gray-400 dark:text-gray-500">
               {followUsData.map((item, idx) => (
                 <a
+                  key={item.name || idx}
                   className="hover:opacity-50"
                   href={item.link}
                   target="_blank"
