@@ -5,8 +5,10 @@
   "private": true,
   "scripts": {
     "dev": "cross-env NODE_ENV=development next dev",
-    "build": "next build && next-sitemap",
-    "start": "cross-env NODE_ENV=production next start"
+    "build": "next build && next-sitemap && node scripts/prepare-standalone.js",
+    "start": "cross-env NODE_ENV=production next start",
+    "start:standalone": "node .next/standalone/server.js",
+    "test:deploy": "node scripts/verify-deploy-config.js"
   },
   "repository": {
     "type": "git",

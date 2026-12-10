@@ -20,7 +20,7 @@ yarn dev
 
 ```
 yarn build
-yarn start
+yarn start:standalone
 ```
 
 ## 壓縮首頁廣告圖
@@ -45,3 +45,4 @@ ls -lh
 - [前端開發文檔](./documents/devdocs/ui.md)
 - [服務器操作](/documents/devdocs/server_actions.md)
 - [設計習慣](/documents/devdocs/design_paradigm.md)
+- [生產部署與 systemd 維運](./deploy/README.md)

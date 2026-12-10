@@ -1,0 +1,28 @@
+[Unit]
+Description=UM All Official Website (Next.js standalone)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=umall
+Group=umall
+WorkingDirectory=/data/umall/ARK-ALL-Web/.next/standalone
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3000
+ExecStart=/usr/bin/node /data/umall/ARK-ALL-Web/.next/standalone/server.js
+KillSignal=SIGTERM
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=5
+CacheDirectory=umall-web
+CacheDirectoryMode=0750
+UMask=0022
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
