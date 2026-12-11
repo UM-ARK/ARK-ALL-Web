@@ -8,7 +8,7 @@ STANDALONE_CACHE="$REPO_DIR/.next/standalone/.next/cache"
 cd "$REPO_DIR"
 
 echo "==> Building Next.js standalone bundle..."
-npm run build
+pnpm run build
 
 echo "==> Linking persistent Next.js cache ($CACHE_TARGET)..."
 rm -rf "$STANDALONE_CACHE"

@@ -15,12 +15,12 @@
 
 `next.config.js` 已啟用 `output: "standalone"`，而 `package.json` 的 `build` 腳本會在 `next build && next-sitemap` 完成後自動執行 `scripts/prepare-standalone.js`，把 `public/`（含最新生成的 `robots.txt` / `sitemap*.xml`）與 `.next/static/` 同步到 `.next/standalone/`。
 
-- **本機開發**：照常執行 `npm run dev`（或 `yarn dev`）。
+- **本機開發**：照常執行 `pnpm dev`。
 - **本機試跑正式產物**：
 
 ```bash
-npm run build
-HOSTNAME=127.0.0.1 PORT=3000 npm run start:standalone
+pnpm build
+HOSTNAME=127.0.0.1 PORT=3000 pnpm start:standalone
 ```
 
 - **線上執行**：由 `umall-web.service` 直接執行 `/usr/bin/node /data/umall/ARK-ALL-Web/.next/standalone/server.js`，不經過 `screen`、`bash -lic`、`npm` 或 `cross-env`，支援開機自啟、崩潰自動重啟、`SIGTERM` 優雅停機與 `journalctl` 日誌。
@@ -57,7 +57,7 @@ sudo systemd-analyze verify /etc/systemd/system/umall-web.service
 cd /data/umall/ARK-ALL-Web
 
 # 1. 先建置 standalone 產物並連結快取目錄
-npm run build
+pnpm build
 rm -rf .next/standalone/.next/cache
 ln -s /var/cache/umall-web .next/standalone/.next/cache
 
@@ -89,7 +89,7 @@ journalctl -u umall-web.service -n 50 --no-pager
 ```bash
 cd /data/umall/ARK-ALL-Web
 git pull
-# 若 package-lock.json 有變動先執行 npm ci
+# 若 pnpm-lock.yaml 有變動先執行 pnpm install --frozen-lockfile
 ./deploy/deploy.sh
 ```
 
@@ -126,5 +126,5 @@ location / {
 
 ```bash
 sudo systemctl disable --now umall-web.service
-screen -dmS web bash -lic 'cd /data/umall/ARK-ALL-Web && npm run start'
+screen -dmS web bash -lic 'cd /data/umall/ARK-ALL-Web && pnpm start'
 ```

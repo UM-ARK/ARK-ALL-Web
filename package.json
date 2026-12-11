@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "划時代澳大學生專用手機應用程式",
   "private": true,
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "cross-env NODE_ENV=development next dev",
     "build": "next build && next-sitemap && node scripts/prepare-standalone.js",

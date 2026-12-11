@@ -7,20 +7,20 @@
 ## Setup
 
 ```
-yarn
+pnpm install
 ```
 
 ## Launch
 
 ```
-yarn dev
+pnpm dev
 ```
 
 ## Start
 
 ```
-yarn build
-yarn start:standalone
+pnpm build
+pnpm start:standalone
 ```
 
 ## 壓縮首頁廣告圖
