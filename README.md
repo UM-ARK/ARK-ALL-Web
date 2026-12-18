@@ -40,9 +40,10 @@ ls -lh
 
 需已安裝 [`pngquant`](https://pngquant.org/)（例如 `brew install pngquant`）。`sips` 為 macOS 內建。命令會覆寫原檔，建議先備份。
 
-# 開發文檔 Dev Docs
+## 開發指引
 
-- [前端開發文檔](./documents/devdocs/ui.md)
-- [服務器操作](/documents/devdocs/server_actions.md)
-- [設計習慣](/documents/devdocs/design_paradigm.md)
-- [生產部署與 systemd 維運](./deploy/README.md)
+- **社團請求**。頁面負責互動，請求、表單編碼及錯誤處理集中在 [lib/serverActions.tsx](lib/serverActions.tsx)。依 [IClubRequestResult](types/index.d.tsx) 的 `ok` 和 `status` 處理結果，區分空資料、登入過期和網絡錯誤。
+- **登入與權限**。[登入流程](lib/authentication.tsx)使用後端設定的 `ARK_TOKEN` Cookie。[本機工作階段](lib/clubSession.ts)只在 localStorage 保存社團編號標記 `club_session`，不要複製 JWT。前端檢查角色、到期時間與頁面社團編號，寫入權限由後端判定。
+- **主題色**。優先用 `text-themeColor`、`bg-themeColor` 等 Tailwind 類別。新增共用色時，在 [uiMap.js](utils/uiMap.js) 定義並在 [Tailwind 設定](tailwind.config.js) 註冊，避免在元件重複色碼。
+
+[正式部署與 systemd 維運](deploy/README.md)
