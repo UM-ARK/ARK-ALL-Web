@@ -23,24 +23,14 @@ const SupportArkCard = ({ className = "" }) => {
         </div>
       </div>
 
-      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-        <Link
-          href="https://afdian.com/a/umacark"
-          target="_blank"
-          rel="noopener"
-          className="inline-flex flex-1 items-center justify-center rounded-lg bg-secondThemeColor px-4 py-2.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:brightness-110 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-secondThemeColor focus-visible:ring-offset-2"
-        >
-          ☕ {t("Support_ark_afdian")}
-        </Link>
-        <Link
-          href="https://github.com/UM-ARK/Donate"
-          target="_blank"
-          rel="noopener"
-          className="inline-flex flex-1 items-center justify-center rounded-lg border border-secondThemeColor/40 bg-white/80 px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:-translate-y-0.5 hover:border-secondThemeColor hover:text-secondThemeColor hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-secondThemeColor focus-visible:ring-offset-2 dark:border-secondThemeColor/50 dark:bg-gray-800/80 dark:text-gray-200 dark:hover:border-secondThemeColor dark:hover:text-secondThemeColor"
-        >
-          {t("Support_ark_details")} ↗
-        </Link>
-      </div>
+      <Link
+        href="https://github.com/UM-ARK/Donate"
+        target="_blank"
+        rel="noopener"
+        className="mt-4 inline-flex w-full items-center justify-center rounded-lg border border-secondThemeColor/40 bg-white/80 px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:-translate-y-0.5 hover:border-secondThemeColor hover:text-secondThemeColor hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-secondThemeColor focus-visible:ring-offset-2 dark:border-secondThemeColor/50 dark:bg-gray-800/80 dark:text-gray-200 dark:hover:border-secondThemeColor dark:hover:text-secondThemeColor"
+      >
+        {t("Support_ark_details")} ↗
+      </Link>
     </aside>
   );
 };
