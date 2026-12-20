@@ -26,7 +26,7 @@ type Draft = {
     summary: string;
     body: string;
 };
-type Policy = Draft & { id: string; revision: number; action: keyof typeof actions; status: 'published' | 'draft'; publishedAt: string | null };
+type Policy = Draft & { id: string; revision: number; action: keyof typeof actions; status: 'published' | 'draft'; publishedAt: string | null; editedAt?: string };
 type HistoryPage = {
     records: { userId: number; action: keyof typeof events; at: string; language: string; platform: string; appVersion: string }[];
     total: number;
@@ -72,9 +72,22 @@ function hasContent(doc: Draft) {
     return !!doc.id || !!(doc.title.trim() || doc.summary.trim() || doc.body.trim());
 }
 
+function updatedAt(doc: Policy) {
+    return Date.parse(doc.publishedAt || doc.editedAt || doc.effectiveAt);
+}
+
 function VersionList({ items, open, create }: {
     items: Policy[]; open: (doc: Policy, records?: boolean) => void; create: (kind: Kind) => void;
 }) {
+    const [now, setNow] = useState(Date.now);
+    useEffect(() => {
+        const next = Math.min(...items.filter(item => item.status === 'published')
+            .map(item => Date.parse(item.effectiveAt)).filter(time => time > now));
+        if (!Number.isFinite(next)) return;
+        const timer = window.setTimeout(() => setNow(Date.now()), Math.min(next - Date.now(), 2147483647));
+        return () => window.clearTimeout(timer);
+    }, [items, now]);
+
     return (
         <div className="space-y-4">
             {(Object.keys(kinds) as Kind[]).map(kind => {
@@ -83,8 +96,10 @@ function VersionList({ items, open, create }: {
                 const translations = new Map(group.filter(item => item.language === 'en-US').map(item => [item.version, item] as const));
                 const chinese = new Set(group.filter(item => item.language === 'zh-HK').map(item => item.version));
                 const versions = group.filter(item => item.language === 'zh-HK' || !chinese.has(item.version))
-                    .sort((a, b) => Number(a.status === 'published') - Number(b.status === 'published')
-                        || Date.parse(b.effectiveAt) - Date.parse(a.effectiveAt));
+                    .sort((a, b) => Date.parse(b.effectiveAt) - Date.parse(a.effectiveAt)
+                        || updatedAt(b) - updatedAt(a) || b.id.localeCompare(a.id));
+                const active = versions.find(doc => doc.language === 'zh-HK' && doc.status === 'published'
+                    && Date.parse(doc.effectiveAt) <= now);
                 return (
                     <section key={kind} className={panel + ' overflow-hidden'}>
                         <header className="flex flex-wrap items-center justify-between gap-2 bg-sky-50 px-4 py-2 dark:bg-sky-950/40">
@@ -101,7 +116,7 @@ function VersionList({ items, open, create }: {
                             {versions.map(doc => {
                                 const draft = doc.status === 'draft';
                                 const english = translations.get(doc.version);
-                                const scheduled = Date.parse(doc.effectiveAt) > Date.now();
+                                const scheduled = Date.parse(doc.effectiveAt) > now;
                                 return (
                                     <li key={doc.id} className="flex flex-wrap items-center justify-between gap-1 py-3">
                                         <button type="button" className="min-w-0 flex-1 basis-52 text-left" onClick={() => open(doc)}>
@@ -110,8 +125,9 @@ function VersionList({ items, open, create }: {
                                                 {english && <span className={muted}>{english.status === 'draft' ? '英文草稿' : '含英文'}</span>}
                                                 <span className={'rounded-md px-2 py-1 text-xs font-bold ' + (draft
                                                     ? 'bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-200'
+                                                    : doc === active ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
                                                     : 'bg-gray-100 text-gray-700 dark:bg-white/10 dark:text-gray-200')}>
-                                                    {draft ? '草稿' : scheduled ? '待生效' : '已發佈'}
+                                                    {draft ? '草稿' : scheduled ? '待生效' : doc === active ? '生效中' : '歷史版本'}
                                                 </span>
                                             </span>
                                             <span className={muted}>{!draft && actions[doc.action] + ' · '}{displayTime(doc.effectiveAt)} 生效</span>
@@ -185,13 +201,16 @@ function Editor({ draft, change, locked, submit }: {
                 <textarea required={required} rows={2} className={field} value={draft.summary} maxLength={1000} onChange={e => change({ ...draft, summary: e.target.value })} />
             </label>
             <label className="block">正文
-                <textarea required={required} rows={10} className={field + ' leading-7'} value={draft.body} maxLength={100000} onChange={e => change({ ...draft, body: e.target.value })} />
+                <span className="relative mt-1.5 block">
+                    <span aria-hidden="true" className="invisible block min-h-[18.625rem] whitespace-pre-wrap rounded-lg border px-3 py-2 text-base font-normal leading-7 [overflow-wrap:anywhere]">{draft.body + ' '}</span>
+                    <textarea required={required} className={field + ' absolute inset-0 !mt-0 h-full resize-none overflow-hidden leading-7 [overflow-wrap:anywhere]'} value={draft.body} maxLength={100000} onChange={e => change({ ...draft, body: e.target.value })} />
+                </span>
             </label>
         </form>
     );
 }
 
-export default function AdminPolicies({ onExpired }: { onExpired: () => void }) {
+export default function AdminPolicies({ onExpired, sandbox }: { onExpired: () => void; sandbox: boolean }) {
     const [items, setItems] = useState<Policy[] | null>(null);
     const [drafts, setDrafts] = useState<Draft[]>([]);
     const [language, setLanguage] = useState<Language>('zh-HK');
@@ -204,6 +223,7 @@ export default function AdminPolicies({ onExpired }: { onExpired: () => void }) 
     const [error, setError] = useState('');
     const [notice, setNotice] = useState('');
     const current = useRef<AbortController | null>(null);
+    const confirmation = useRef<HTMLDialogElement>(null);
     const heading = useRef<HTMLHeadingElement>(null);
 
     const request = useCallback(async function send(run: (signal: AbortSignal) => Promise<void>) {
@@ -345,11 +365,14 @@ export default function AdminPolicies({ onExpired }: { onExpired: () => void }) 
         if (!draft || !pending.length) return;
         submitDocuments(edits, false);
     };
+    const [confirmationTime, setConfirmationTime] = useState(0);
+    const immediate = draft && Date.parse(draft.effectiveAt) <= confirmationTime && !items?.some(item =>
+        item.kind === draft.kind && item.language === 'zh-HK' && item.status === 'published'
+        && Date.parse(item.effectiveAt) > Date.parse(draft.effectiveAt) && Date.parse(item.effectiveAt) <= confirmationTime);
     const publish = () => {
         if (!saved || published || edits.length || !pending.length) return;
-        const message = '發佈「' + drafts[0].title + '」' + saved.version + '（' + pending.map(doc => languages[doc.language]).join('、') + '）？\n'
-            + displayTime(drafts[0].effectiveAt) + '（澳門）生效 · ' + actions[action] + '\n發佈後不能修改正文。';
-        if (window.confirm(message)) submitDocuments(pending, true);
+        confirmation.current?.close();
+        submitDocuments(pending, true);
     };
     const duplicate = (doc: Policy) => {
         if (changed && !window.confirm('放棄尚未儲存的修改？')) return;
@@ -391,7 +414,10 @@ export default function AdminPolicies({ onExpired }: { onExpired: () => void }) 
                             <Tool label="編輯草稿" icon={PencilSimpleIcon} onClick={() => setPreview(false)} />
                             {edits.length > 0
                                 ? <button type="button" className={primary} onClick={save}>儲存草稿</button>
-                                : <button type="button" className={primary} onClick={publish}>
+                                : <button type="button" className={primary} onClick={() => {
+                                    setConfirmationTime(Date.now());
+                                    confirmation.current?.showModal();
+                                }}>
                                     <PaperPlaneTiltIcon size={18} aria-hidden="true" />發佈
                                 </button>}
                         </>
@@ -441,6 +467,24 @@ export default function AdminPolicies({ onExpired }: { onExpired: () => void }) 
                             </article>
                         </>}
                 </div>
+            )}
+            {draft && preview && !published && pending.length > 0 && (
+                <dialog ref={confirmation} aria-labelledby="publish-policy-title"
+                    className="w-11/12 max-w-lg space-y-4 rounded-2xl bg-white p-6 text-gray-900 shadow-xl backdrop:bg-black/40 dark:bg-trueGray-800 dark:text-gray-100">
+                    <h3 id="publish-policy-title" className="break-words text-lg font-bold">確定發佈《{drafts[0].title}》？</h3>
+                    {sandbox && <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-200">僅發佈至本機沙盒</p>}
+                    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 rounded-xl bg-sky-50 p-4 text-sm leading-6 dark:bg-sky-950/40">
+                        <dt>版本</dt><dd className="break-all">{draft.version}</dd>
+                        <dt>發佈語言</dt><dd>{pending.map(doc => languages[doc.language]).join('、')}</dd>
+                        <dt>生效時間</dt><dd>{immediate && '立即生效 · '}{displayTime(draft.effectiveAt)}（澳門）</dd>
+                        <dt>用戶操作</dt><dd>{locked ? '補發翻譯，已確認此版本的用戶毋須再次確認' : actions[action]}</dd>
+                    </dl>
+                    <p className={muted}>發佈後無法修改此版本的正文。如需修改，請另建新版本。</p>
+                    <div className="flex flex-wrap justify-end gap-2">
+                        <button type="button" className={secondary} onClick={() => confirmation.current?.close()}>取消</button>
+                        <button type="button" className={primary} onClick={publish}>確認發佈</button>
+                    </div>
+                </dialog>
             )}
         </fieldset>
     );

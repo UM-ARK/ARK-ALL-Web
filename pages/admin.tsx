@@ -260,7 +260,7 @@ export default function Admin({ loginError }: Props) {
                     {signedIn && !signingOut && (
                         <div key={account.id}>
                             {owner && <div hidden={panel !== 'members'} className="border-t border-gray-200 dark:border-white/10"><AdminMembers onExpired={expire} /></div>}
-                            {(compliance || (owner && openedPolicies)) && <div hidden={!policiesVisible}><AdminPolicies onExpired={expire} /></div>}
+                            {(compliance || (owner && openedPolicies)) && <div hidden={!policiesVisible}><AdminPolicies sandbox={sandbox} onExpired={expire} /></div>}
                             {(account.role === 'operations' || (owner && panel === 'organizations')) && (
                                 <AdminOrganizations owner={owner} sandbox={sandbox} onExpired={expire} />
                             )}
