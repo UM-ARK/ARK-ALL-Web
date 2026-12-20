@@ -88,12 +88,16 @@ journalctl -u umall-web.service -n 50 --no-pager
 
 ```bash
 cd /data/umall/ARK-ALL-Web
-git pull
-# 若 pnpm-lock.yaml 有變動先執行 pnpm install --frozen-lockfile
+git pull --ff-only
 ./deploy/deploy.sh
 ```
 
-`deploy/deploy.sh` 會依序執行建置、同步 `standalone` 靜態檔、掛回 `/var/cache/umall-web` 快取軟連結、重啟 `umall-web.service`，並對 `127.0.0.1:3000` 做基本 smoke check。
+日常部署需要已有的 `.next/standalone` 及 `.next/static`。首次安裝請依第三節操作。使用有權限執行 `sudo -n systemctl restart umall-web.service` 的部署帳號，並確保可使用 `pnpm` 或 `corepack pnpm`。
+
+- **獨立建置**。腳本透過 `flock` 防止並行部署，將當前 Git `HEAD` 匯出到 `.next/.deploy-build`，沿用主機上的正式環境設定，按鎖檔安裝依賴並執行 `pnpm run build`。未提交的程式碼不會發佈。正式主機請勿在倉庫根目錄直接執行 `next build`，以免覆蓋運行中的版本及備份。
+- **切換版本**。建置完成才替換 `standalone` 和 `static`。重啟服務後沿用原有的本機首頁、App 連結頁及統計 API 檢查。若切換、重啟或檢查失敗，腳本會嘗試還原原版本並重啟服務。
+- **清理與保留**。建置目錄在腳本退出時清除，若程序被強制終止，下次取得鎖後會先清理殘留。在部署成功後才淘汰更舊的備份，保留一份 `.next/previous-web.*`。首次輪替也涵蓋舊格式 `previous-<commit>.<隨機碼>`。
+- **快取**。保留 `.next/cache` 供增量建置，執行期快取繼續使用 `/var/cache/umall-web`。首次成功部署及其後距上一次清理滿 30 天的首次成功部署會執行 `pnpm store prune`。它作用於部署帳號的共用套件儲存區，日後可能需要重新下載未引用的依賴。清理失敗會在下次部署重試。
 
 ---
 
@@ -124,7 +128,11 @@ location / {
 
 ## 六、回滾方式
 
+只有一份上一版備份時，可以直接從備份重新發佈，無須重新建置或切換 Git 分支。
+
 ```bash
-sudo systemctl disable --now umall-web.service
-screen -dmS web bash -lic 'cd /data/umall/ARK-ALL-Web && pnpm start'
+cd /data/umall/ARK-ALL-Web
+./deploy/deploy.sh --rollback
 ```
+
+回滾成功後，剛換下來的版本會成為新的上一版。下次一般部署仍以倉庫當時的 `HEAD` 為準。
