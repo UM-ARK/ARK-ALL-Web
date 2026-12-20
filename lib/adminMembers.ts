@@ -60,7 +60,7 @@ export async function adminRequest<T>(path: string, signal: AbortSignal, body?: 
                 ['stale_draft', '草稿已變更，請重新整理後再編輯。'],
             ]);
             if (messages.has(error)) throw new Error(messages.get(error));
-            if (response.status === 400) throw new Error('請檢查協議內容、版本及生效時間。');
+            if (response.status === 400) throw new Error('請檢查文件內容、版本及生效時間。');
             if (response.status === 404) throw new Error('找不到此版本，請重新整理。');
         }
         const messages: Record<number, string> = {

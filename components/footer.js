@@ -18,13 +18,8 @@ export default function Footer({ selected }) {
   const clubAccess = useClubWorkspaceAccess();
 
   const navigationData = [
-    "Install",
-    "ClubSignin",
-    "Tutorial",
-    "QA",
-    "User_Agreement",
-    "About_us",
-    "Admin",
+    ["Install", "ClubSignin", "Tutorial", "QA"],
+    ["Terms", "Privacy", "Guidelines", "About_us", "Admin"],
   ];
 
   const contactData = [
@@ -104,15 +99,19 @@ export default function Footer({ selected }) {
           </div>
 
           {/* 導航項 */}
-          <div className={`flex w-64 px-5 flex-col mx-auto`}>
-            {navigationData.map((menu) => (
-              <SiteNavLink
-                key={menu}
-                menu={menu}
-                selected={selected}
-                clubAccess={clubAccess}
-                className="block px-4 py-2 text-center"
-              />
+          <div className="mx-auto grid w-full min-w-0 max-w-sm grid-cols-2 gap-x-4 sm:gap-x-10 min-[901px]:w-80">
+            {navigationData.map((column) => (
+              <div key={column[0]} className="min-w-0">
+                {column.map((menu) => (
+                  <SiteNavLink
+                    key={menu}
+                    menu={menu}
+                    selected={selected}
+                    clubAccess={clubAccess}
+                    className="block break-words py-2 text-center"
+                  />
+                ))}
+              </div>
             ))}
           </div>
 
