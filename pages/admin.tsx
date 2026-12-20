@@ -3,7 +3,8 @@ import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRightIcon, ShieldCheckIcon, SpinnerGapIcon, SignOutIcon, UsersIcon, FilesIcon } from '@phosphor-icons/react';
+import { ArrowRightIcon, ShieldCheckIcon, SpinnerGapIcon, SignOutIcon, UsersIcon, FilesIcon, BuildingsIcon } from '@phosphor-icons/react';
+import AdminOrganizations from '../components/AdminOrganizations';
 import AdminPolicies from '../components/AdminPolicies';
 import AdminIconButton from '../components/AdminIconButton';
 import { RoleInfo } from '../components/AdminRoles';
@@ -43,7 +44,7 @@ export default function Admin({ loginError }: Props) {
     const [status, setStatus] = useState<Status>('loading');
     const [account, setAccount] = useState<AdminAccount | null>(null);
     const [sandbox, setSandbox] = useState(false);
-    const [panel, setPanel] = useState<'members' | 'policies'>('members');
+    const [panel, setPanel] = useState<'members' | 'organizations' | 'policies'>('members');
     const [openedPolicies, setOpenedPolicies] = useState(false);
     const [invitation, setInvitation] = useState('');
     const [pendingOid, setPendingOid] = useState('');
@@ -206,13 +207,13 @@ export default function Admin({ loginError }: Props) {
                     <div className="mb-4 mt-6 flex flex-wrap items-center justify-between gap-3">
                         <h1 id="admin-title" className={owner ? 'sr-only text-2xl font-bold sm:not-sr-only' : 'text-2xl font-bold'}>管理後台</h1>
                         {owner ? (
-                            <nav aria-label="後台功能" className="flex w-full justify-evenly gap-1 rounded-xl bg-gray-100 p-1 text-sm font-semibold dark:bg-black/20 sm:w-auto">
-                                {(['members', 'policies'] as const).map(key => (
+                            <nav aria-label="後台功能" className="flex w-full justify-evenly gap-1 rounded-xl bg-gray-100 p-1 text-xs sm:text-sm font-semibold dark:bg-black/20 sm:w-auto">
+                                {(['members', 'organizations', 'policies'] as const).map(key => (
                                     <button key={key} type="button" aria-pressed={panel === key}
-                                        className={`inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 sm:flex-none sm:px-3 ${panel === key ? 'bg-white text-sky-800 shadow-sm dark:bg-trueGray-700 dark:text-sky-200' : 'text-gray-600 hover:text-sky-700 dark:text-gray-300'}`}
+                                        className={`inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-1 sm:flex-none sm:px-3 ${panel === key ? 'bg-white text-sky-800 shadow-sm dark:bg-trueGray-700 dark:text-sky-200' : 'text-gray-600 hover:text-sky-700 dark:text-gray-300'}`}
                                         onClick={() => { setPanel(key); if (key === 'policies') setOpenedPolicies(true); }}>
-                                        {key === 'members' ? <UsersIcon size={19} aria-hidden /> : <FilesIcon size={19} aria-hidden />}
-                                        {key === 'members' ? '成員與權限' : '協議管理'}
+                                        <span className="hidden sm:inline-flex" aria-hidden>{key === 'members' ? <UsersIcon size={19} /> : key === 'organizations' ? <BuildingsIcon size={19} /> : <FilesIcon size={19} />}</span>
+                                        {key === 'members' ? '成員與權限' : key === 'organizations' ? '組織管理' : '條款與政策'}
                                     </button>
                                 ))}
                             </nav>
@@ -258,9 +259,12 @@ export default function Admin({ loginError }: Props) {
                     )}
                     {signedIn && !signingOut && (
                         <div key={account.id}>
-                            {owner && <div hidden={policiesVisible} className="border-t border-gray-200 dark:border-white/10"><AdminMembers onExpired={expire} /></div>}
+                            {owner && <div hidden={panel !== 'members'} className="border-t border-gray-200 dark:border-white/10"><AdminMembers onExpired={expire} /></div>}
                             {(compliance || (owner && openedPolicies)) && <div hidden={!policiesVisible}><AdminPolicies onExpired={expire} /></div>}
-                            {!owner && !compliance && <RoleInfo role={account.role} />}
+                            {(account.role === 'operations' || (owner && panel === 'organizations')) && (
+                                <AdminOrganizations owner={owner} sandbox={sandbox} onExpired={expire} />
+                            )}
+                            {!owner && !compliance && account.role !== 'operations' && <RoleInfo role={account.role} />}
                         </div>
                     )}
                     {(status === 'failed' || status === 'unconfigured') && (

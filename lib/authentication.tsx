@@ -58,6 +58,7 @@ export const authGuard = (authParams: {
 export const clubSignIn = async (_data: IClubSignin, config: {
     router: NextRouter,
     setLogin: (id: string, token: string) => void,
+    onTemporary: (name: string) => void,
 }): Promise<IClubRequestResult> => {
 
     let data = {
@@ -74,7 +75,8 @@ export const clubSignIn = async (_data: IClubSignin, config: {
         return invalid;
     }
 
-    let URL = BASE_URI + GET.CLUB_SIGN_IN;
+    const sandbox = process.env.NEXT_PUBLIC_ADMIN_SANDBOX === '1';
+    const URL = sandbox ? '/api/v2/admin/organizations/signin' : BASE_URI + GET.CLUB_SIGN_IN;
 
     try {
         const res = await axios.post(URL, qs.stringify(data), {
@@ -82,6 +84,14 @@ export const clubSignIn = async (_data: IClubSignin, config: {
             withCredentials: true,
         });
         const json: IClubSigninResponse = res.data;
+        if (json.code === 'change_password') {
+            config.onTemporary(res.data.name);
+            return { ok: false, status: 'validation_error', code: json.code, message: '請設定新密碼。' };
+        }
+        if (sandbox && json.code === 'sandbox') {
+            window.alert('本機沙盒登入成功。此沙盒只提供組織帳號管理，未連接正式工作台。');
+            return { ok: true, status: 'success', message: '本機沙盒登入成功。' };
+        }
         // Success is `message === 'success'`. JWT lives in the ARK_TOKEN cookie, not JSON.
         if (json.message === 'success') {
             const clubNum = json.content.club_num.toString();
@@ -95,6 +105,11 @@ export const clubSignIn = async (_data: IClubSignin, config: {
         return failed;
     } catch (error) {
         const responseStatus = axios.isAxiosError(error) ? error.response?.status : undefined;
+        if (responseStatus === 429) {
+            const message = '登入次數過多，請稍後再試。';
+            window.alert(message);
+            return { ok: false, status: 'unauthenticated', message };
+        }
         const failed = responseStatus && responseStatus >= 500
             ? { ok: false, status: 'server_error' as const, message: '伺服器暫時無法登入，請稍後再試。' }
             : responseStatus && responseStatus >= 400

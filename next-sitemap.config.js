@@ -6,6 +6,7 @@ module.exports = {
     '/admin',
     '/admin/*',
     '/club/*',
+    '/clubregister',
     '/api/*',
     '/app/*',
     '/server-sitemap.xml',

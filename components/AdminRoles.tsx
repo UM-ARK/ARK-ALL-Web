@@ -4,9 +4,9 @@ import { MemberRole, roles } from '../lib/adminMembers';
 
 const capabilities = {
     owner: { icon: CrownIcon, text: '管理成員和全部角色權限', detail: '可邀請、審批、改權及撤權，並擁有下列全部權限。此角色不接受邀請。' },
-    operations: { icon: MegaphoneIcon, text: '管理公告與活動', detail: '管理公告與活動，不可管理協議或成員。公告及活動工具尚未開放。' },
-    compliance: { icon: BookOpenTextIcon, text: '發佈協議、查閱紀錄', detail: '編輯、發佈協議及查閱用戶確認紀錄。個人資料請求工具尚未開放。' },
-    editor: { icon: PencilLineIcon, text: '撰寫內容草稿', detail: '只可編輯一般內容草稿，不能發佈或修改協議。內容工具尚未開放。' },
+    operations: { icon: MegaphoneIcon, text: '管理組織及邀請', detail: '可邀請、建立及編輯組織，亦可重設臨時密碼。只有超級管理員可管理澳大官方及 ARK 組織，或停用及恢復帳號。' },
+    compliance: { icon: BookOpenTextIcon, text: '發佈條款與政策、查閱紀錄', detail: '編輯、發佈條款與政策及查閱用戶確認紀錄。個人資料請求工具尚未開放。' },
+    editor: { icon: PencilLineIcon, text: '撰寫內容草稿', detail: '只可編輯一般內容草稿，不能發佈或修改條款與政策。內容工具尚未開放。' },
     analyst: { icon: ChartBarIcon, text: '只讀統計數據', detail: '只可查看統計，不能查看個別用戶紀錄或修改資料。統計工具尚未開放。' },
 };
 

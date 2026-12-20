@@ -7,6 +7,7 @@ module.exports = {
     defaultLocale: "en",
   },
   output: "standalone",
+  env: { NEXT_PUBLIC_ADMIN_SANDBOX: adminSandbox ? '1' : '0' },
   // 正式部署在倉庫內的獨立目錄建置，避免外層鎖檔改變 standalone 的目錄結構。
   outputFileTracingRoot: __dirname,
 

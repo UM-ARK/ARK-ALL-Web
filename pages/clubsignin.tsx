@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { SubmitHandler, useForm } from "react-hook-form";
 
 // 本地引用
+import OrganizationSetup from '../components/OrganizationSetup';
 import Container from '../components/container';
 import { clubSignIn } from '../lib/authentication';
 import { ARKTextInput } from '../components/uiComponents/Inputs';
@@ -23,12 +24,29 @@ const ClubLogin = () => {
     const setLogin = useLoginStore(state => state.setLogin);
     const { hasSessionCandidate, openClubWorkspace } = useClubWorkspaceAccess();
 
-    const { register, handleSubmit, formState: { errors } } = useForm<IClubSignin & { agreeTA: boolean }>();
+    const [temporary, setTemporary] = React.useState<IClubSignin & { name: string } | null>(null);
+    const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<IClubSignin & { agreeTA: boolean }>();
 
     const onSubmit: SubmitHandler<IClubSignin> = async (_data: IClubSignin & { agreeTA: boolean }) => {
         const { agreeTA, ...data } = _data;
-        return clubSignIn(data, { router: router, setLogin });
+        return clubSignIn(data, {
+            router, setLogin,
+            onTemporary: name => {
+                setTemporary({ ...data, name });
+                reset();
+            },
+        });
     };
+
+    if (temporary) {
+        return (
+            <ARKMain title={t("ClubSignin")} withOutMargin={true}>
+                <div className="mx-auto mt-16 max-w-md rounded-2xl bg-white p-6 shadow-sm dark:bg-trueGray-800">
+                    <OrganizationSetup name={temporary.name} temporary={temporary} cancel={() => setTemporary(null)} />
+                </div>
+            </ARKMain>
+        );
+    }
 
     return (
         <ARKMain title={t("ClubSignin")} withOutMargin={true}>
@@ -42,7 +60,8 @@ const ClubLogin = () => {
                             <h1>{t("CLUB_LOGIN")}</h1>
                         </div>
 
-                        {hasSessionCandidate && (
+                        {process.env.NEXT_PUBLIC_ADMIN_SANDBOX === '1' && <p className="mb-4 text-center font-bold">本機沙盒 · 只限測試帳號</p>}
+                        {process.env.NEXT_PUBLIC_ADMIN_SANDBOX !== '1' && hasSessionCandidate && (
                             <button
                                 type="button"
                                 onClick={openClubWorkspace}
@@ -77,7 +96,7 @@ const ClubLogin = () => {
                                 {/* 登錄 */}
                                 <button
                                     className="block mt-10 w-full bg-themeColor py-2 px-10 rounded-lg text-white font-bold hover:bg-themeColorLight hover:scale-105 transition-all"
-                                    type={"submit"}>
+                                    disabled={isSubmitting} type={"submit"}>
                                     {t("BTN_LOGIN")}
                                 </button>
 
