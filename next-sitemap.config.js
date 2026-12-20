@@ -3,6 +3,8 @@ module.exports = {
   siteUrl: 'https://umall.one',
   generateRobotsTxt: true,
   exclude: [
+    '/admin',
+    '/admin/*',
     '/club/*',
     '/api/*',
     '/app/*',
@@ -13,7 +15,7 @@ module.exports = {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/club/', '/api/', '/app/'],
+        disallow: ['/admin', '/club/', '/api/', '/app/'],
       },
     ],
   },

@@ -84,6 +84,7 @@ function MyApp({ Component, pageProps }) {
 
   // 在公開頁與管理頁之間切換時，以本機 marker 與 cookie 到期時間恢復社團身份。
   useEffect(() => {
+    if (router.pathname === '/admin' || router.pathname.startsWith('/admin/')) return;
     const restoreClubSession = () => {
       const { curID, setLogin, clearLogin } = useLoginStore.getState();
       const isClubPage = router.pathname.startsWith('/club/');

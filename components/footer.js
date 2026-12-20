@@ -24,6 +24,7 @@ export default function Footer({ selected }) {
     "QA",
     "User_Agreement",
     "About_us",
+    "Admin",
   ];
 
   const contactData = [
