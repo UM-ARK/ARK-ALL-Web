@@ -8,3 +8,77 @@
     @apply dark:bg-trueGray-900;
   }
 }
+
+@layer components {
+  /* 首頁有雙欄版面，按入口實際可用寬度決定每行的按鈕數量。 */
+  .download-grid {
+    @apply grid grid-cols-1 gap-2;
+  }
+
+  .public-stat-links {
+    @apply flex flex-col divide-y divide-black/10 dark:divide-white/[0.15];
+  }
+
+  @container (min-width: 16rem) {
+    .download-grid {
+      @apply grid-cols-2;
+    }
+
+    .download-grid.with-web > :last-child {
+      @apply col-span-2;
+    }
+  }
+
+  @container (min-width: 33rem) {
+    .download-grid:not(.with-web) {
+      @apply grid-cols-4;
+    }
+
+    .public-stat-links {
+      @apply flex-row gap-6 divide-y-0;
+    }
+  }
+
+  @container (min-width: 41rem) {
+    .download-grid.with-web {
+      @apply grid-cols-5;
+    }
+
+    .download-grid.with-web > :last-child {
+      @apply col-auto;
+    }
+  }
+
+  .site-nav-link,
+  .site-icon-link {
+    @apply rounded-sm transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-themeColor;
+  }
+
+  .site-nav-link {
+    @apply text-gray-700 dark:text-gray-200 underline-offset-[5px] decoration-1;
+  }
+
+  .site-nav-link[aria-current="page"],
+  .site-nav-link[aria-pressed="true"] {
+    @apply font-bold text-sky-700 dark:text-sky-300;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .site-nav-link:hover {
+      @apply underline;
+    }
+
+    .site-icon-link:hover {
+      @apply text-sky-700 dark:text-sky-300;
+    }
+  }
+
+  .site-nav-link:active,
+  .site-icon-link:active {
+    @apply opacity-70;
+  }
+
+  .image-upload-target {
+    @apply flex min-h-[6rem] cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-gray-300 transition-colors hover:border-gray-400 hover:bg-black/[0.025] dark:border-gray-600 dark:hover:border-gray-400 dark:hover:bg-white/5;
+  }
+}

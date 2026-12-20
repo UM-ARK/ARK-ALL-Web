@@ -14,7 +14,7 @@ const NavbarToolsWrapper = (props: { mode: "PC" | "Mobile", children: ReactNode 
     }
     else if (props.mode == "PC") {
         return (
-            <div className="flex max-[1024px]:hidden gap-4 mr-3 nav__item">
+            <div className="hidden lg:flex items-center gap-4 mr-3 nav__item">
                 {props.children}
             </div>
         );

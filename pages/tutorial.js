@@ -4,10 +4,10 @@ import Image from "next/image";
 
 import { ARKMain } from '../components/uiComponents/ContentBlock';
 import {
-  XMarkIcon,
+  XIcon,
   MagnifyingGlassPlusIcon,
   MagnifyingGlassMinusIcon,
-} from "@heroicons/react/24/solid"
+} from "@phosphor-icons/react"
 
 import img_0 from '../public/img/web_tur/0.png';
 import img_1 from '../public/img/web_tur/1.png';
@@ -225,32 +225,32 @@ const ImagePreview = ({ displayPreview, alt, onClose }) => {
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            className="rounded-full bg-white/15 p-2 text-white hover:bg-white/25 transition disabled:opacity-40"
+            className="site-icon-link p-2 text-white hover:text-sky-300 focus-visible:outline-white disabled:opacity-40"
             onClick={() => zoomAt(scaleRef.current - ZOOM_STEP)}
             disabled={scale <= MIN_SCALE}
             aria-label="zoom out"
           >
-            <MagnifyingGlassMinusIcon className="w-5 h-5" />
+            <MagnifyingGlassMinusIcon aria-hidden="true" className="w-5 h-5" />
           </button>
           <span className="min-w-[3.5rem] text-center text-white/90 text-sm tabular-nums">
             {Math.round(scale * 100)}%
           </span>
           <button
             type="button"
-            className="rounded-full bg-white/15 p-2 text-white hover:bg-white/25 transition disabled:opacity-40"
+            className="site-icon-link p-2 text-white hover:text-sky-300 focus-visible:outline-white disabled:opacity-40"
             onClick={() => zoomAt(scaleRef.current + ZOOM_STEP)}
             disabled={scale >= MAX_SCALE}
             aria-label="zoom in"
           >
-            <MagnifyingGlassPlusIcon className="w-5 h-5" />
+            <MagnifyingGlassPlusIcon aria-hidden="true" className="w-5 h-5" />
           </button>
           <button
             type="button"
-            className="rounded-full bg-white/15 p-2 text-white hover:bg-white/25 transition"
+            className="site-icon-link p-2 text-white hover:text-sky-300 focus-visible:outline-white"
             onClick={onClose}
             aria-label="close"
           >
-            <XMarkIcon className="w-5 h-5" />
+            <XIcon aria-hidden="true" className="w-5 h-5" />
           </button>
         </div>
       </div>
@@ -346,7 +346,7 @@ const tutorial = () => {
                 >
                   <button
                     type="button"
-                    className="block w-full text-left cursor-zoom-in hover:scale-[1.01] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-themeColor rounded-tl-lg rounded-tr-lg"
+                    className="block w-full text-left cursor-zoom-in hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-themeColor rounded-tl-lg rounded-tr-lg"
                     onClick={() => {
                       setDisplayPreview(itm.img);
                       setPreviewAlt(stepTitle);

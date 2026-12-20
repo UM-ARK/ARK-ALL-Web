@@ -2,22 +2,22 @@ import Ark from "../components/limited/ark";
 import SectionTitle from "../components/sectionTitle";
 import { ARKMain } from "../components/uiComponents/ContentBlock"
 import {
-  FaceSmileIcon,
-  DevicePhoneMobileIcon,
-  ArrowDownIcon,
-  LanguageIcon,
+  BusIcon,
+  UsersThreeIcon,
+  TranslateIcon,
   UserIcon,
-  PresentationChartLineIcon,
-  CalendarDaysIcon,
-  Squares2X2Icon,
-  NewspaperIcon,
-} from "@heroicons/react/24/solid";
+  ChartLineUpIcon,
+  KanbanIcon,
+  SquaresFourIcon,
+  MegaphoneIcon,
+} from "@phosphor-icons/react";
 import BusImg from "../public/img/home_page/advertisements/Bus.png";
 import EventImg from "../public/img/home_page/advertisements/Home3.png";
 import CourseImg from "../public/img/home_page/advertisements/Course.png";
 import FeaturesImg from "../public/img/home_page/advertisements/Features.png";
 import NewsImg from "../public/img/home_page/advertisements/News.png";
 import Benefits from "../components/limited/benefits";
+import FeatureIcon from "../components/uiComponents/FeatureIcon";
 import Cta from "../components/limited/cta";
 import Faq from "../components/limited/faq";
 import { useTranslation } from "react-i18next";
@@ -71,13 +71,15 @@ const Home = () => {
       name: t('USRST_ch'),
       num: ">18500",
       unit: t('USRST_unit_ppl'),
-      icon: LanguageIcon
+      icon: TranslateIcon,
+      tone: "life"
     },
     {
       name: t("USRST_active"),
       num: ">4700",
       unit: t('USRST_unit_ppl'),
-      icon: PresentationChartLineIcon
+      icon: ChartLineUpIcon,
+      tone: "live"
     },
   ];
 
@@ -90,7 +92,8 @@ const Home = () => {
         {
           title: t("THBbullets1-title"),
           desc: t("THBbullets1-desc"),
-          icon: <FaceSmileIcon />,
+          icon: BusIcon,
+          tone: "live",
         },
       ],
     },
@@ -102,7 +105,8 @@ const Home = () => {
         {
           title: t("CATbullets1-title"),
           desc: t("CATbullets1-desc"),
-          icon: <DevicePhoneMobileIcon />,
+          icon: UsersThreeIcon,
+          tone: "life",
         },
       ],
     },
@@ -114,7 +118,7 @@ const Home = () => {
         {
           title: t("CSSbullets1-title"),
           desc: t("CSSbullets1-desc"),
-          icon: <CalendarDaysIcon />,
+          icon: KanbanIcon,
         },
       ],
     },
@@ -126,7 +130,7 @@ const Home = () => {
         {
           title: t("AFHbullets1-title"),
           desc: t("AFHbullets1-desc"),
-          icon: <Squares2X2Icon />,
+          icon: SquaresFourIcon,
         },
       ],
     },
@@ -138,7 +142,8 @@ const Home = () => {
         {
           title: t("NEbullets1-title"),
           desc: t("NEbullets1-desc"),
-          icon: <NewspaperIcon />,
+          icon: MegaphoneIcon,
+          tone: "alert",
         },
       ],
     },
@@ -171,7 +176,7 @@ const Home = () => {
                 <div>
                   <p className={`text-themeColor font-bold text-sm`}>{data.name}</p>
                 </div>
-                <data.icon className={`w-10 mx-auto text-themeColor`} />
+                <FeatureIcon icon={data.icon} tone={data.tone} size={40} />
                 <div className={`flex flex-row items-end font-bold text-themeColor`}>
                   <p className={`text-3xl`}>{data.num}</p>
                   <p className={`text-sm opacity-50`}>{data.unit}</p>
@@ -213,6 +218,6 @@ const Home = () => {
 }
 
 // 導航欄、頁腳由 _app 的公開頁佈局統一渲染，換頁時不重新掛載
-Home.layout = { navbar: { fixed: true, hideLogoTextBeforeScroll: true }, popup: true };
+Home.layout = { navbar: { selected: "Home", fixed: true, hideLogoTextBeforeScroll: true }, popup: true };
 
 export default Home;

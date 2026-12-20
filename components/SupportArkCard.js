@@ -1,37 +1,20 @@
-import Link from "next/link";
+import { HandHeartIcon } from "@phosphor-icons/react";
+import HomeEntryLink from "./limited/HomeEntryLink";
 import { useTranslation } from "react-i18next";
 
 const SupportArkCard = ({ className = "" }) => {
   const { t } = useTranslation();
 
   return (
-    <aside
-      aria-labelledby="support-ark-title"
-      className={`rounded-xl border border-secondThemeColor/25 bg-secondThemeColor/10 p-4 shadow-sm dark:border-secondThemeColor/40 dark:bg-secondThemeColor/15 ${className}`}
-    >
-      <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondThemeColor text-xl shadow-sm">
-          <span aria-hidden="true">☕</span>
-        </div>
-        <div className="min-w-0">
-          <h2 id="support-ark-title" className="font-bold text-gray-800 dark:text-white">
-            {t("Support_ark_title")}
-          </h2>
-          <p className="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-            {t("Support_ark_desc")}
-          </p>
-        </div>
-      </div>
-
-      <Link
-        href="https://github.com/UM-ARK/Donate"
-        target="_blank"
-        rel="noopener"
-        className="mt-4 inline-flex w-full items-center justify-center rounded-lg border border-secondThemeColor/40 bg-white/80 px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:-translate-y-0.5 hover:border-secondThemeColor hover:text-secondThemeColor hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-secondThemeColor focus-visible:ring-offset-2 dark:border-secondThemeColor/50 dark:bg-gray-800/80 dark:text-gray-200 dark:hover:border-secondThemeColor dark:hover:text-secondThemeColor"
-      >
-        {t("Support_ark_details")} ↗
-      </Link>
-    </aside>
+    <HomeEntryLink
+      href="https://github.com/UM-ARK/Donate"
+      icon={HandHeartIcon}
+      tone="alert"
+      title={t("Support_ark_title")}
+      description={t("Support_ark_desc")}
+      action={t("Support_ark_details")}
+      className={className}
+    />
   );
 };
 

@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Container from "../container";
 import { Disclosure } from "@headlessui/react";
-import { ChevronUpIcon } from "@heroicons/react/24/solid";
+import { ArrowRightIcon, CaretUpIcon } from "@phosphor-icons/react";
 
 import { useTranslation } from "react-i18next";
 
@@ -16,8 +16,8 @@ const Faq = () => {
       answer: (
         <>
           {t("A12")}{" "}
-          <Link href="/install" className="text-themeColor underline hover:opacity-80">
-            {t("Install")}
+          <Link href="/install" className="site-nav-link text-sky-700 dark:text-sky-300">
+            <ArrowRightIcon aria-hidden="true" className="inline-block h-4 w-4 align-text-bottom" /> {t("Install")}
           </Link>
         </>
       ),
@@ -48,11 +48,11 @@ const Faq = () => {
             <Disclosure>
               {({ open }) => (
                 <div>
-                  <Disclosure.Button className="flex items-center justify-between w-full px-4 py-4 text-lg text-left text-gray-800 rounded-lg bg-gray-50 hover:bg-gray-100 focus:outline-none focus-visible:ring focus-visible:ring-indigo-100 focus-visible:ring-opacity-75 dark:bg-trueGray-800 dark:text-gray-200">
+                  <Disclosure.Button className="flex items-center justify-between w-full px-4 py-4 text-lg text-left text-gray-800 rounded-lg bg-gray-50 hover:bg-gray-100 focus:outline-none focus-visible:ring focus-visible:ring-indigo-100 focus-visible:ring-opacity-75 dark:bg-trueGray-800 dark:hover:bg-trueGray-700 dark:text-gray-200">
                     <span>{item.question}</span>
-                    <ChevronUpIcon
+                    <CaretUpIcon aria-hidden="true"
                       className={`${open ? "transform rotate-180" : ""
-                        } w-5 h-5 text-themeColor`}
+                        } w-5 h-5 shrink-0 text-themeColor`}
                     />
                   </Disclosure.Button>
                   <Disclosure.Panel className="px-4 pt-4 pb-2 text-gray-500 dark:text-gray-300">

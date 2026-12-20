@@ -1,9 +1,8 @@
 import React from "react";
-import Image from "next/image";
-import Link from "next/link";
+import { ArrowSquareOutIcon } from "@phosphor-icons/react";
 import Container from "../components/container";
 import { ARKMain } from "../components/uiComponents/ContentBlock";
-import { downloadBtnData } from "../components/limited/common_data/download_btn_data";
+import DownloadButtons from "../components/limited/DownloadButtons";
 import { useTranslation } from "react-i18next";
 import { APPSTORE_URL, BASE_HOST, PLAYSTORE_URL, WEBAPP_URL } from "../utils/pathMap";
 import AppPublicStats from "../components/AppPublicStats";
@@ -73,44 +72,21 @@ const install = ({ appPublicStats }) => {
             <p className="text-xl font-medium text-gray-700 dark:text-gray-200 mb-4">
               {t("Download")}
             </p>
-            <div className="flex flex-wrap gap-2">
-              {downloadBtnData.map((item) => (
-                <Link
-                  key={item.source}
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener"
-                  className="
-                    group flex w-[168px] flex-row items-center justify-center gap-2.5
-                    rounded-xl border border-themeColor/25 bg-themeColorUltraLight/80 px-4 py-3
-                    text-sm font-medium text-themeColor shadow-sm
-                    transition hover:-translate-y-0.5 hover:border-themeColor hover:bg-themeColorUltraLight hover:shadow-md
-                    dark:border-themeColor/40 dark:bg-themeColorUltraLight dark:text-themeColorLight
-                  "
-                >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-themeColor">
-                    <Image
-                      src={item.icon}
-                      alt=""
-                      aria-hidden="true"
-                      className="h-4 w-4"
-                    />
-                  </span>
-                  <span>{item.source}</span>
-                </Link>
-              ))}
+            <div className="max-w-2xl">
+              <DownloadButtons />
+              <div className="mt-3 divide-y divide-black/10 dark:divide-white/15">
+                <WebAppEntry />
+                <AppPublicStats stats={appPublicStats} />
+              </div>
             </div>
-            {/* 網頁版入口（Windows / Mac 桌面用戶） */}
-            <WebAppEntry className="mt-5 max-w-2xl" />
-            <AppPublicStats stats={appPublicStats} className="mt-5 max-w-2xl" />
             <div className="flex flex-wrap gap-4 mt-4">
               <a
                 href="https://wiki.umall.one/wiki/ARK_ALL"
                 target="_blank"
                 rel="noopener"
-                className="text-gray-500 dark:text-gray-400 hover:text-themeColor transition-colors"
+                className="site-nav-link inline-flex items-center gap-1"
               >
-                {t("Install_wiki_link")}
+                {t("Install_wiki_link")} <ArrowSquareOutIcon aria-hidden="true" size={16} />
               </a>
             </div>
           </div>
@@ -124,13 +100,13 @@ const install = ({ appPublicStats }) => {
                 rel="noopener"
                 className="inline-block text-themeColor font-medium hover:underline"
               >
-                {t("WebApp_btn")} →
+                {t("WebApp_btn")} <ArrowSquareOutIcon aria-hidden="true" className="inline-block h-4 w-4 align-text-bottom" />
               </a>
             </InstallSection>
 
             <InstallSection id="ios" title={t("Install_ios_title")}>
               <p>{t("Install_ios_body")}</p>
-              <div className="rounded-lg bg-themeColorUltraLight dark:bg-gray-800 px-4 py-3 text-gray-700 dark:text-gray-200">
+              <div className="rounded-lg bg-gray-50 dark:bg-trueGray-800 px-4 py-3 text-gray-700 dark:text-gray-200">
                 {t("Install_ios_note")}
               </div>
             </InstallSection>

@@ -3,14 +3,7 @@ import { u_handleFileChange } from '../../utils/functions/u_fileHandle';
 
 import { useState } from 'react';
 
-import {
-    PencilSquareIcon,
-    TrashIcon,
-    FolderArrowDownIcon,
-    PlusCircleIcon,
-    ChevronLeftIcon,
-    ArrowUpIcon,
-} from "@heroicons/react/24/solid";
+import { PlusCircleIcon } from "@phosphor-icons/react";
 
 /**
  * 
@@ -60,12 +53,12 @@ export const ListImageAdd = (props) => {
 
     const { relateImageInputRef, imageList, setImageList, fileNumLimit } = props;
 
-    let cssStyle = "flex flex-col items-center justify-center bg-themeColorUltraLight dark:bg-gray-700 rounded-lg border-4 border-themeColor border-dashed min-h-24 hover:cursor-pointer hover:opacity-50 mb-4";
+    let cssStyle = "image-upload-target mb-4";
 
     return (
         <div className={cssStyle}
             onClick={event => relateImageInputRef.current.click()}>
-            <PlusCircleIcon className="w-10 h-10 text-themeColor" />
+            <PlusCircleIcon aria-hidden="true" weight="duotone" className="w-10 h-10 text-themeColor" />
             <input
                 type="file"
                 accept="image/*"

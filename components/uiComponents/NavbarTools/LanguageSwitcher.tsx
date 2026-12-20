@@ -19,35 +19,18 @@ const LanguageSwitcher = () => {
     };
 
     return (
-        <div
-            className={`
-            flex flex-row 
-            font-bold justify-between items-center 
-            min-[901px]:w-24 max-[900px]:w-48 
-            px-2 rounded-md
-            hover:backdrop-blur-3xl 
-            hover:bg-[#ffffff99] 
-            dark:hover:bg-[#17171799] 
-            hover:cursor-pointer
-            transition-all
-        `}
-        >
+        <div className="flex items-center justify-between w-36 min-[901px]:w-24">
             {langBtnData.map((item) => (
-                <div
+                <button
+                    type="button"
                     key={item.value}
-                    onClick={() => {
-                        handleLanguageChange(item.value);
-                    }}
-                    className={`
-                        transition-all 
-                        hover:text-themeColor 
-                        hover:scale-[1.02] 
-                        hover:cursor-pointer 
-                        max-[900px]:text-2xl 
-                        ${curLang === item.value ? "text-themeColor scale-[1.02]" : "text-[#000000aa] dark:text-white"}`}
+                    lang={item.value}
+                    aria-pressed={curLang === item.value}
+                    onClick={() => handleLanguageChange(item.value)}
+                    className="site-nav-link flex-1 py-2 font-medium max-[900px]:text-xl"
                 >
                     {item.text}
-                </div>
+                </button>
             ))}
         </div>
     );

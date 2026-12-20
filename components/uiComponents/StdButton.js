@@ -19,7 +19,7 @@ export const StdButton = (props) => {
                 <div className={btnStyle}>
                     <IF condition={Icon != void 0}>
                         <div className="flex flex-col justify-center">
-                            <Icon className="w-5 h-5" />
+                            <Icon aria-hidden="true" className="w-5 h-5" />
                         </div>
                     </IF>
                     <div className="flex flex-col justify-center ml-3">

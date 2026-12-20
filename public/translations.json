@@ -1,5 +1,8 @@
 {
   "en": {
+    "Menu": "Menu",
+    "Email_ark": "Email the ARK team",
+    "Close": "Close",
     "arkText": "ARK ALL is developed by students out of passion for consolidating information about the University of Macau campus. It is not the official application of the University of Macau. \n\n It integrates key campus services and APIs and collaborates with various organizations and clubs. \n\n It provides a comprehensive information retrieval platform for UM students.",
     "tb": "Trusted by",
     "siuom": "students in University of Macau",
@@ -70,7 +73,7 @@
     "App_link_invalid_title": "Link unavailable",
     "App_link_invalid_desc": "This ARK ALL link is invalid or incomplete. You can still download the app below.",
     "How to install or download ARK ALL?": "How to install or download ARK ALL?",
-    "A12": "See the Install Guide for App Store, Google Play, and APK steps for each platform →",
+    "A12": "See the Install Guide for App Store, Google Play, and APK steps for each platform",
     "QA": "Q/A",
     "QA_seo_title": "ARK ALL Frequently Asked Questions",
     "QA_seo_desc": "Answers to common questions about installing ARK ALL, pricing, privacy, organization accounts, the development team, and its relationship with the University of Macau.",
@@ -219,6 +222,9 @@
     "TOAST_IMAGE_UPLOAD_SUCCESS": "Image processed, waiting to save!"
   },
   "zh": {
+    "Menu": "選單",
+    "Email_ark": "傳送電郵給 ARK 團隊",
+    "Close": "關閉",
     "arkText": "ARK ALL 為集合澳大校園資訊而誕生，純屬學生為愛發電而開發，並非澳大官方應用！整合各校園重點服務和API，並且聯合各組織、社團。為澳大師生提供一個完整的資訊查閱平台。",
     "tb": "超過",
     "siuom": "名澳門大學師生使用過",
@@ -289,7 +295,7 @@
     "App_link_invalid_title": "連結無效",
     "App_link_invalid_desc": "此 ARK ALL 連結無效或不完整。你仍可於下方下載 App。",
     "How to install or download ARK ALL?": "如何安裝／下載 ARK ALL？",
-    "A12": "請見安裝指南頁面，依平台選擇 App Store、Google Play 或 APK 下載 →",
+    "A12": "請見安裝指南頁面，依平台選擇 App Store、Google Play 或 APK 下載",
     "QA": "常見問題",
     "QA_seo_title": "ARK ALL 常見問題",
     "QA_seo_desc": "解答 ARK ALL 的安裝下載、收費、私隱、社團帳號、開發團隊及與澳門大學關係等常見問題。",
@@ -438,6 +444,9 @@
     "TOAST_IMAGE_UPLOAD_SUCCESS": "圖片處理成功，等候保存！"
   },
   "ja": {
+    "Menu": "メニュー",
+    "Email_ark": "ARKチームにメールを送る",
+    "Close": "閉じる",
     "arkText": "ARK ALLは、マカオ大学のキャンパス情報を集約するために生まれ、学生が情熱を持って開発したものであり、マカオ大学の公式アプリではありません。キャンパスの主要なサービスとAPIを統合し、各組織やクラブと連携しています。マカオ大学の学生と教職員に完全な情報検索プラットフォームを提供します。",
     "tb": "以上",
     "siuom": "名の澳門大学の学生が利用",
@@ -508,7 +517,7 @@
     "App_link_invalid_title": "リンクが無効です",
     "App_link_invalid_desc": "このARK ALLリンクは無効または不完全です。下からアプリをダウンロードできます。",
     "How to install or download ARK ALL?": "ARK ALLのインストール／ダウンロード方法は？",
-    "A12": "インストールガイドで、App Store・Google Play・APKの手順を確認してください →",
+    "A12": "インストールガイドで、App Store・Google Play・APKの手順を確認してください",
     "QA": "質問",
     "QA_seo_title": "ARK ALL よくある質問",
     "QA_seo_desc": "ARK ALLのインストール、料金、プライバシー、団体アカウント、開発チーム、澳門大学との関係について回答します。",

@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { XCircleIcon } from "@heroicons/react/24/solid";
+import { XCircleIcon } from "@phosphor-icons/react";
 import { useTranslation } from 'react-i18next';
 import { useDisplayWarningBannerStore } from '../../states/state';
 
@@ -16,13 +16,14 @@ const WarningBanner = () => {
                 <p className="text-white">
                     <strong>{`${t("WARNING")}:`}</strong> {t("WRN_LOCAL_SERVER")}
                 </p>
-                <p>
-                    <XCircleIcon
-                        className={"block text-sm text-white w-5 h-5 hover:cursor-pointer hover:scale-105 transition-all"}
-                        onClick={(e) => {
-                            setDisplay("false");
-                        }} />
-                </p>
+                <button
+                    type="button"
+                    aria-label={t("Close")}
+                    className="text-white hover:scale-105 transition-all"
+                    onClick={() => setDisplay("false")}
+                >
+                    <XCircleIcon aria-hidden="true" size={20} />
+                </button>
             </div>
         )
 

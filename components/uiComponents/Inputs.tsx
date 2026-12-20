@@ -1,7 +1,7 @@
 import { ReactNode, useRef, useState } from "react";
 import { IF } from "./ContentBlock";
 
-import { PlusCircleIcon } from "@heroicons/react/24/solid";
+import { CameraIcon, PlusCircleIcon, SpinnerGapIcon } from "@phosphor-icons/react";
 import { compressImage, duplicateFile } from "../../utils/functions/u_format";
 import React from "react";
 import { t } from "i18next";
@@ -19,10 +19,7 @@ const LoadingSpinner = ({ size = 40, text = "處理中...", showText = true }: {
     showText?: boolean;
 }) => (
     <div className="flex flex-col items-center justify-center" role="status" aria-busy="true">
-        <div
-            className="rounded-full border-4 border-themeColor border-t-transparent animate-spin"
-            style={{ width: size, height: size }}
-        />
+        <SpinnerGapIcon aria-hidden="true" size={size} className="text-themeColor animate-spin" />
         {showText && text && (
             <span className="mt-2 text-sm text-themeColor font-medium">{text}</span>
         )}
@@ -263,7 +260,7 @@ export const ARKImageInput = (props: {
         // 顯示上傳成功提示
         toast.success(t('TOAST_IMAGE_UPLOAD_SUCCESS') || '圖片處理成功，等候保存！', {
             duration: 2000,
-            icon: '📸',
+            icon: <CameraIcon aria-hidden="true" size={22} weight="duotone" />,
         });
     };
 
@@ -298,15 +295,15 @@ export const ARKImageInput = (props: {
                         {m_isProcessing ? (
                             <LoadingSpinner size={40} text={t('PROCESSING') || "處理中..."} />
                         ) : (
-                            <PlusCircleIcon className="w-10 h-10 text-themeColor" />
+                            <PlusCircleIcon aria-hidden="true" weight="duotone" className="w-10 h-10 text-themeColor" />
                         )}
                     </div>
                     <IF condition={!m_isProcessing}>
                         <div className={`flex flex-col relative items-center`}>
-                            <h3 className="font-bold text-xl text-themeColor">
+                            <h3 className="font-bold text-xl text-gray-700 dark:text-gray-200">
                                 {t('ACTIVITY_COVER_IMG')}
                             </h3>
-                            <div className={`absolute top-7 w-full text-center font-bold text-themeColor opacity-80`}>
+                            <div className={`absolute top-7 w-full text-center font-bold text-gray-500 dark:text-gray-400`}>
                                 {t("ACTIVITY_COVER_IMG_HINT")}
                             </div>
                         </div>
@@ -454,9 +451,9 @@ export const ARKListImageInput = (props: {
         setValue(regName, filesAsObj);
 
         // 顯示上傳成功提示
-        toast.success(t('TOAST_IMAGE_UPLOAD_SUCCESS') || '📸 圖片處理成功，等候保存！', {
+        toast.success(t('TOAST_IMAGE_UPLOAD_SUCCESS') || '圖片處理成功，等候保存！', {
             duration: 2000,
-            icon: '📸',
+            icon: <CameraIcon aria-hidden="true" size={22} weight="duotone" />,
             style: {
                 background: '#27ae60',
                 color: '#fff',
@@ -499,9 +496,9 @@ export const ARKListImageInput = (props: {
         }
 
         // 顯示上傳成功提示
-        toast.success(t('TOAST_IMAGE_UPLOAD_SUCCESS') || '📸 圖片處理成功，等候保存！', {
+        toast.success(t('TOAST_IMAGE_UPLOAD_SUCCESS') || '圖片處理成功，等候保存！', {
             duration: 2000,
-            icon: '📸',
+            icon: <CameraIcon aria-hidden="true" size={22} weight="duotone" />,
             style: {
                 background: '#27ae60',
                 color: '#fff',
@@ -537,7 +534,7 @@ export const ARKListImageInput = (props: {
                 ))}
 
                 <div
-                    className="flex flex-col w-40 h-24 items-center justify-center bg-themeColorUltraLight dark:bg-gray-700 rounded-lg border-4 border-themeColor border-dashed min-h-24 hover:cursor-pointer hover:opacity-50 hover:scale-[1.02] transition-all"
+                    className="image-upload-target w-40 h-24"
                     onClick={() => imageInputRef.current.click()}>
 
                     {/* Icon 部分 */}
@@ -545,7 +542,7 @@ export const ARKListImageInput = (props: {
                         {m_isProcessing ? (
                             <LoadingSpinner size={32} text={t('PROCESSING') || "處理中..."} />
                         ) : (
-                            <PlusCircleIcon className="w-10 h-10 text-themeColor" />
+                            <PlusCircleIcon aria-hidden="true" weight="duotone" className="w-10 h-10 text-themeColor" />
                         )}
                     </div>
 

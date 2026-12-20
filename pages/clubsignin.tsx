@@ -35,7 +35,7 @@ const ClubLogin = () => {
             <div>
                 <Container className="flex flex-col w-full h-full items-center justify-center">
                     {/* UI Block*/}
-                    <div className="block p-5 pb-10 mt-20 bg-themeColorUltraLight dark:bg-gray-800 drop-shadow-xl rounded-lg items-center justify-center min-[500px]:min-w-96 max-[409px]:w-[95%] hover: cursor-pointer hover:scale-[1.02] transition-all">
+                    <div className="block p-5 pb-10 mt-20 bg-themeColorUltraLight dark:bg-gray-800 drop-shadow-xl rounded-lg items-center justify-center min-[500px]:min-w-96 max-[409px]:w-[95%]">
 
                         {/* 標題 */}
                         <div className="text-2xl text-themeColor font-semibold mb-8 text-center">
@@ -46,7 +46,7 @@ const ClubLogin = () => {
                             <button
                                 type="button"
                                 onClick={openClubWorkspace}
-                                className="mb-6 w-full rounded-lg border-2 border-themeColor bg-white px-4 py-3 font-bold text-themeColor transition-all hover:bg-themeColorUltraLight"
+                                className="mb-6 w-full rounded-lg border border-black/10 bg-white px-4 py-3 font-bold text-gray-800 transition-colors hover:bg-gray-50 dark:border-white/15 dark:bg-trueGray-800 dark:text-gray-100 dark:hover:bg-trueGray-700"
                             >
                                 {copy.continueWorkspace}
                             </button>
@@ -90,7 +90,7 @@ const ClubLogin = () => {
                                             {...register("agreeTA", { required: "您需要同意該協議以登錄賬號。" })} />
                                         <span className={"opacity-80 font-bold"}>
                                             {t(`User_Agreement_Preamble`)}
-                                            <Link href={"/user_agreement"} className={"text-themeColor hover:scale-105 transition-all"}>
+                                            <Link href={"/user_agreement"} className={"site-nav-link text-sky-700 dark:text-sky-300"}>
                                                 {`《ARK ALL ${t("User_Agreement")}》`}
                                             </Link>
                                         </span>

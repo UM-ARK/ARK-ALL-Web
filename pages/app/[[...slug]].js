@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 
 import Container from "../../components/container";
 import { ARKMain } from "../../components/uiComponents/ContentBlock";
-import { downloadBtnData } from "../../components/limited/common_data/download_btn_data";
+import DownloadButtons from "../../components/limited/DownloadButtons";
 import { getAppLinkSeoCopy, parseAppPath } from "../../utils/appLinkParse";
 
 function isWeChatUA(ua = "") {
@@ -129,10 +129,10 @@ const AppLinkLanding = ({
                   rel="noopener noreferrer"
                   className="
                     inline-flex items-center justify-center gap-2
-                    rounded-xl border border-themeColor/30 bg-white dark:bg-gray-900
+                    rounded-xl border border-black/10 bg-white dark:bg-trueGray-800
                     px-6 py-3.5 text-base font-medium text-themeColor
-                    transition hover:border-themeColor hover:bg-themeColorUltraLight
-                    dark:border-themeColor/40 dark:hover:bg-themeColorUltraLight
+                    transition-colors hover:border-black/20 hover:bg-gray-50
+                    dark:border-white/15 dark:hover:bg-trueGray-700
                   "
                 >
                   {labels.web}
@@ -159,37 +159,11 @@ const AppLinkLanding = ({
               <p className="text-base font-medium text-gray-700 dark:text-gray-200 mb-3">
                 {labels.download}
               </p>
-              <div className="flex flex-wrap gap-2">
-                {downloadBtnData.map((item) => (
-                  <Link
-                    key={item.source}
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener"
-                    className="
-                      group flex w-[168px] flex-row items-center justify-center gap-2.5
-                      rounded-xl border border-themeColor/25 bg-themeColorUltraLight/80 px-4 py-3
-                      text-sm font-medium text-themeColor shadow-sm
-                      transition hover:-translate-y-0.5 hover:border-themeColor hover:bg-themeColorUltraLight hover:shadow-md
-                      dark:border-themeColor/40 dark:bg-themeColorUltraLight dark:text-themeColorLight
-                    "
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-themeColor">
-                      <Image
-                        src={item.icon}
-                        alt=""
-                        aria-hidden="true"
-                        className="h-4 w-4"
-                      />
-                    </span>
-                    <span>{item.source}</span>
-                  </Link>
-                ))}
-              </div>
+              <DownloadButtons />
               <p className="mt-4 text-sm text-gray-400 dark:text-gray-500">
                 <Link
                   href="/install"
-                  className="hover:text-themeColor transition-colors underline-offset-2 hover:underline"
+                  className="site-nav-link"
                 >
                   {labels.installGuide}
                 </Link>

@@ -11,6 +11,7 @@ import { clearClubSession, getValidClubSession, hasClubSessionMarker, markClubSe
 
 import { useRouter } from 'next/router';
 import { AnimatePresence } from "framer-motion";
+import { CheckCircleIcon, SpinnerGapIcon, XCircleIcon } from "@phosphor-icons/react";
 import { Toaster } from "react-hot-toast";
 import PublicLayout from "../components/PublicLayout";
 
@@ -134,19 +135,16 @@ function MyApp({ Component, pageProps }) {
                 background: '#363636',
                 color: '#fff',
               },
+              loading: {
+                icon: <SpinnerGapIcon aria-hidden="true" size={22} className="animate-spin" />,
+              },
               success: {
                 duration: 2000,
-                iconTheme: {
-                  primary: '#27ae60',
-                  secondary: '#fff',
-                },
+                icon: <CheckCircleIcon aria-hidden="true" size={22} weight="duotone" className="text-success" />,
               },
               error: {
                 duration: 3000,
-                iconTheme: {
-                  primary: '#f75353',
-                  secondary: '#fff',
-                },
+                icon: <XCircleIcon aria-hidden="true" size={22} weight="duotone" className="text-alert" />,
               },
             }}
           />

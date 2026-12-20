@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpIcon, MinusCircleIcon, PlusCircleIcon, TrashIcon } from '@heroicons/react/24/solid';
+import { CheckIcon, MinusCircleIcon, PlusCircleIcon, XIcon } from '@phosphor-icons/react';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { useRouter } from 'next/router';
 import { BASE_HOST, BASE_URI, GET, POST } from '../../utils/pathMap';
@@ -65,7 +65,7 @@ export default function ClubInfoEdit() {
                 <ContentBlock title={`${t('CLUB_INTRO')} · ${t('CLUB_CONTACT')}`}>
                     <SecondTitle>{t('CLUB_INTRO')}</SecondTitle><p className="mb-2 text-sm text-gray-500">{copy.introHelp}</p>
                     <ARKTextareaInput base={{ placeholder: copy.introExample, numLimit: 1000, isRequired: false }} regName="intro" errors={errors} requirePrompt={t('ACTIVITY_INTRO_REQUIRE')} register={register} watch={watch} />
-                    <div className="mt-7"><SecondTitle>{copy.contactOptional}</SecondTitle><p className="mb-4 text-sm text-gray-500">{copy.contactHelp}</p><div className="space-y-3">{fields.map((field, index) => <div key={field.id} className="flex flex-col gap-2 rounded-lg border border-gray-200 p-3 sm:flex-row sm:items-center"><select className="h-10 rounded-lg border-2 border-themeColor p-2 sm:w-36" {...register(`contact.${index}.type`)}><option value="">{copy.selectContact}</option>{contactTypes.map(type => <option key={type} value={type}>{type}</option>)}</select><input className="h-10 flex-1 rounded-lg border-2 border-themeColor p-2" placeholder={copy.contactExample} {...register(`contact.${index}.num`)} /><button type="button" onClick={() => remove(index)} className="flex items-center gap-1 self-start text-alert hover:opacity-70 sm:self-auto"><MinusCircleIcon className="h-6 w-6" />{copy.remove}</button></div>)}</div><button type="button" onClick={() => append({ type: '', num: '' })} className="mt-4 flex items-center gap-2 font-bold text-themeColor hover:underline"><PlusCircleIcon className="h-6 w-6" />{copy.addContact}</button></div>
+                    <div className="mt-7"><SecondTitle>{copy.contactOptional}</SecondTitle><p className="mb-4 text-sm text-gray-500">{copy.contactHelp}</p><div className="space-y-3">{fields.map((field, index) => <div key={field.id} className="flex flex-col gap-2 rounded-lg border border-gray-200 p-3 sm:flex-row sm:items-center"><select className="h-10 rounded-lg border-2 border-themeColor p-2 sm:w-36" {...register(`contact.${index}.type`)}><option value="">{copy.selectContact}</option>{contactTypes.map(type => <option key={type} value={type}>{type}</option>)}</select><input className="h-10 flex-1 rounded-lg border-2 border-themeColor p-2" placeholder={copy.contactExample} {...register(`contact.${index}.num`)} /><button type="button" onClick={() => remove(index)} className="flex items-center gap-1 self-start text-alert hover:opacity-70 sm:self-auto"><MinusCircleIcon aria-hidden="true" className="h-6 w-6" />{copy.remove}</button></div>)}</div><button type="button" onClick={() => append({ type: '', num: '' })} className="mt-4 flex items-center gap-2 font-bold text-themeColor hover:underline"><PlusCircleIcon aria-hidden="true" className="h-6 w-6" />{copy.addContact}</button></div>
                 </ContentBlock>
                 <ContentBlock title={t('CLUB_PHOTOS')} className="max-[1022px]:mt-5">
                     <div className="rounded-lg border border-themeColor bg-themeColorUltraLight p-3 text-sm text-gray-700"><strong className="text-themeColor">{copy.coverTipTitle}</strong>{copy.coverTip}</div>
@@ -73,7 +73,7 @@ export default function ClubInfoEdit() {
                     <div className="mt-7"><SecondTitle>{t('CLUB_PHOTOS_NEW')}</SecondTitle><p className="mb-3 text-sm text-gray-500">{copy.newPhotoHelp}</p><ARKListImageInput base={{ regName: 'add_club_photos', isRequired: false, mode: 'object', numLimit: photoLimit }} register={register} imgList={watch('add_club_photos')} setValue={setValue} errText={`${t('ERR_NUM_PHOTOS_EXCEED')} 5`} thisErr={errors.add_club_photos?.message} /></div>
                 </ContentBlock>
             </ContentBlockGrid>
-            <StdButtonGrid><StdButton disabled={isSaving} textContent={isSaving ? copy.saving : copy.saveChanges} Icon={ArrowUpIcon} /><StdButton disabled={isSaving} textContent={copy.cancelReturn} type="button" Icon={TrashIcon} onClickFunc={cancel} /></StdButtonGrid>
+            <StdButtonGrid><StdButton disabled={isSaving} textContent={isSaving ? copy.saving : copy.saveChanges} Icon={CheckIcon} /><StdButton disabled={isSaving} textContent={copy.cancelReturn} type="button" Icon={XIcon} onClickFunc={cancel} /></StdButtonGrid>
         </form>
     </ARKMain>;
 }

@@ -103,7 +103,7 @@ export const ContentBlock = (props: {
     feature?: {
         icon?: any,
         desc?: string,
-        func?: Function,
+        func?: () => void,
     }
     styles?: {
         withTitle?: boolean,
@@ -124,7 +124,9 @@ export const ContentBlock = (props: {
                         {feature.icon != void 0 && feature.func != void 0 && (
                             <div className={`flex flex-row gap-3 items-center text-themeColor `}>
                                 <div className={`max-[520px]:hidden`}><p>{feature.desc || ""}</p></div>
-                                <feature.icon onClick={feature.func} className={`block w-8 h-8 p-1 rounded-lg bg-gray-100 hover:bg-themeColorUltraLight hover:scale-[1.08] transition-all`} />
+                                <button type="button" aria-label={feature.desc} onClick={feature.func} className="site-icon-link p-1">
+                                    <feature.icon aria-hidden="true" weight="duotone" size={24} />
+                                </button>
                             </div>
                         )}
                     </div>

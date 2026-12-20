@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import React from "react";
 import Link from "next/link";
@@ -5,7 +6,7 @@ import Container from "../container";
 import themeImg from '../../public/img/theme_small.png';
 import { useTranslation } from "react-i18next";
 import home3 from "../../public/img/home_page/advertisements/Home3.png";
-import { downloadBtnData } from "./common_data/download_btn_data";
+import DownloadButtons from "./DownloadButtons";
 import AppPublicStats from "../AppPublicStats";
 import SupportArkCard from "../SupportArkCard";
 import WebAppEntry from "../WebAppEntry";
@@ -45,48 +46,20 @@ const Ark = (props) => {
                 {t("Download")}
               </p>
 
-              <div className="grid grid-cols-2 min-[901px]:flex min-[901px]:flex-row gap-2 w-full min-[901px]:w-auto">
-                {downloadBtnData.map((item) => (
-                  <Link
-                    key={item.source}
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener"
-                    className="
-                      group flex w-full min-[901px]:w-[168px] flex-row items-center justify-start gap-2.5
-                      rounded-xl border border-themeColor/25 bg-themeColorUltraLight/80 px-3 py-3
-                      text-sm font-medium text-themeColor shadow-sm
-                      transition hover:-translate-y-0.5 hover:border-themeColor hover:bg-themeColorUltraLight hover:shadow-md
-                      dark:border-themeColor/40 dark:bg-themeColorUltraLight dark:text-themeColorLight
-                    "
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-themeColor">
-                      <Image
-                        src={item.icon}
-                        alt=""
-                        aria-hidden="true"
-                        width={16}
-                        height={16}
-                        className="h-4 w-4 object-contain"
-                      />
-                    </span>
-                    <span className="truncate">{item.source}</span>
-                  </Link>
-                ))}
-              </div>
+              <DownloadButtons />
 
               <Link
                 href="/install"
-                className="inline-block mt-4 text-themeColor hover:underline font-medium"
+                className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-sky-700 hover:underline dark:text-sky-300"
               >
-                {t("Install")} →
+                {t("Install")} <ArrowRightIcon aria-hidden="true" className="inline-block h-4 w-4 align-text-bottom" />
               </Link>
 
-              <SupportArkCard className="mt-4" />
-              <AppPublicStats stats={props.appPublicStats} className="mt-5" />
-
-              {/* 網頁版入口（Windows / Mac 桌面用戶） */}
-              <WebAppEntry className="mt-5" />
+              <div className="mt-2 divide-y divide-black/10 dark:divide-white/15">
+                <SupportArkCard />
+                <AppPublicStats stats={props.appPublicStats} />
+                <WebAppEntry />
+              </div>
             </div>
           </div>
 

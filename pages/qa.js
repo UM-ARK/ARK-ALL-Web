@@ -2,7 +2,7 @@ import React from 'react';
 import Link from "next/link";
 import Container from "../components/container";
 import { Disclosure } from "@headlessui/react";
-import { ChevronUpIcon } from "@heroicons/react/24/solid";
+import { ArrowRightIcon, CaretUpIcon } from "@phosphor-icons/react";
 import { ARKMain } from "../components/uiComponents/ContentBlock";
 
 import { useTranslation } from "react-i18next";
@@ -17,8 +17,8 @@ const qa = () => {
       answer: (
         <>
           {t("A12")}{" "}
-          <Link href="/install" className="text-themeColor underline hover:opacity-80">
-            {t("Install")}
+          <Link href="/install" className="site-nav-link text-sky-700 dark:text-sky-300">
+            <ArrowRightIcon aria-hidden="true" className="inline-block h-4 w-4 align-text-bottom" /> {t("Install")}
           </Link>
         </>
       ),
@@ -31,7 +31,7 @@ const qa = () => {
           <div>{t("A5")}</div>
           <div className="mt-2">
             {t("A5_extra_before")}{" "}
-            <Link href="/tutorial" className="text-themeColor underline hover:opacity-80">
+            <Link href="/tutorial" className="site-nav-link text-sky-700 dark:text-sky-300">
               {t("Tutorial")}
             </Link>
             {" "}
@@ -118,11 +118,11 @@ const qa = () => {
                           text-lg text-left text-gray-800 
                           rounded-lg bg-gray-50 hover:bg-gray-100 focus:outline-none 
                           focus-visible:ring focus-visible:ring-indigo-100 
-                          focus-visible:ring-opacity-75 dark:bg-trueGray-800 dark:text-gray-200">
+                          focus-visible:ring-opacity-75 dark:bg-trueGray-800 dark:hover:bg-trueGray-700 dark:text-gray-200">
                         <span>{item.question}</span>
-                        <ChevronUpIcon
+                        <CaretUpIcon aria-hidden="true"
                           className={`${open ? "transform rotate-180" : ""
-                            } w-5 h-5 text-themeColor`}
+                            } w-5 h-5 shrink-0 text-themeColor`}
                         />
                       </Disclosure.Button>
                       <Disclosure.Panel
