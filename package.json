@@ -6,6 +6,7 @@
   "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "cross-env NODE_ENV=development next dev",
+    "dev:admin": "cross-env NODE_ENV=development ARK_ADMIN_SANDBOX=1 next dev -H 127.0.0.1 -p 3080",
     "build": "next build && next-sitemap && node scripts/prepare-standalone.js",
     "start": "cross-env NODE_ENV=production next start",
     "start:standalone": "node .next/standalone/server.js",
