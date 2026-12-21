@@ -26,10 +26,10 @@ module.exports = {
     return [
       ...(adminSandbox ? [{
         source: '/api/v2/admin/:path*',
-        destination: 'http://127.0.0.1:18021/api/v2/admin/:path*',
+        destination: 'http://127.0.0.1:8019/api/v2/admin/:path*',
       }, {
         source: '/:document(terms|privacy|guidelines)',
-        destination: 'http://127.0.0.1:18021/:document',
+        destination: 'http://127.0.0.1:8019/:document',
       }] : []),
       {
         source: '/public-data/app-public-stats',
