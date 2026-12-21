@@ -13,7 +13,7 @@ import {
 } from '@phosphor-icons/react';
 import { useClubWorkspaceAccess } from "../hooks/useClubWorkspaceAccess";
 
-export default function Footer({ selected }) {
+export default function Footer({ selected = undefined }) {
   const { t } = useTranslation();
   const clubAccess = useClubWorkspaceAccess();
 
