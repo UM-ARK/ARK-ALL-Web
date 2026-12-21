@@ -33,6 +33,7 @@ export type Directory = {
 export type Receipt = { name: string; account?: string; password?: string; until: string; code?: string; refreshed?: boolean };
 
 const messages: Record<string, string> = {
+    terms: '服務條款已更新或暫時無法提供，請重新整理並閱讀最新版本。',
     invalid: '請檢查組織名稱、類型及各項資料。',
     duplicate: '名稱或帳號已使用，或這個組織仍有有效邀請。',
     stale: '資料已變更，請重新整理後再試。',

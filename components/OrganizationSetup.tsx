@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import Link from 'next/link';
+import React, { useEffect, useState } from 'react';
 import { errorMessage, organizationRequest, tags } from '../lib/organizations';
 
 const field = 'mt-1.5 block min-h-11 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-base font-normal dark:border-gray-600 dark:bg-trueGray-800';
@@ -16,10 +15,21 @@ export default function OrganizationSetup({ name, invitation, temporary, cancel 
     const [error, setError] = useState('');
     const [busy, setBusy] = useState(false);
     const [done, setDone] = useState(false);
+    const [version, setVersion] = useState('');
+    useEffect(() => {
+        const controller = new AbortController();
+        organizationRequest<{ version: string }>('terms', undefined, controller.signal)
+            .then(data => setVersion(data.version))
+            .catch(err => {
+                if (!controller.signal.aborted) setError(errorMessage(err));
+            });
+        return () => controller.abort();
+    }, []);
     const submit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        if (busy) return;
+        if (busy || !version) return;
         const data = new FormData(event.currentTarget);
+        data.set('agreementVersion', version);
         if (data.get('newPassword') !== data.get('confirmPassword')) {
             setError('兩次輸入的密碼不相同。');
             return;
@@ -70,11 +80,11 @@ export default function OrganizationSetup({ name, invitation, temporary, cancel 
                     <input name="confirmPassword" type="password" required minLength={15} maxLength={128} autoComplete="new-password" className={field} />
                 </label>
                 <label className="flex items-start gap-2 font-normal leading-6">
-                    <input type="checkbox" required name="agree" value="yes" className="mt-1 h-4 w-4 shrink-0" />
-                    <span>我已閱讀並同意<Link href="/user_agreement" target="_blank" rel="noopener noreferrer" className="text-sky-700 underline dark:text-sky-300">《ARK ALL 用戶使用協議》</Link>，包括社團及組織帳號條款。</span>
+                    <input type="checkbox" required disabled={!version} name="agree" value="yes" className="mt-1 h-4 w-4 shrink-0" />
+                    {version ? <span>我已閱讀並同意<a href={'/api/v2/policies/read/terms?version=' + encodeURIComponent(version)} target="_blank" rel="noopener noreferrer" className="text-sky-700 underline dark:text-sky-300">《ARK ALL 服務條款》（{version}）</a>，包括社團及組織帳號條款。</span> : !error && '正在載入服務條款…'}
                 </label>
                 {error && <p role="alert" className="text-red-700 dark:text-red-300">{error}</p>}
-                <button type="submit" disabled={busy} className={primary}>{busy ? '正在儲存…' : invitation ? '完成註冊' : '儲存新密碼'}</button>
+                <button type="submit" disabled={busy || !version} className={primary}>{busy ? '正在儲存…' : invitation ? '完成註冊' : '儲存新密碼'}</button>
                 {cancel && <button disabled={busy} type="button" className="w-full py-2" onClick={cancel}>取消並返回登入</button>}
             </form>}
         </div>

@@ -12,7 +12,6 @@ import { ARKMain } from '../components/uiComponents/ContentBlock';
 import { IClubSignin } from '../types/index.d';
 import { useRouter } from 'next/router';
 import { useLoginStore } from '../states/state';
-import Link from "next/link";
 import { useClubWorkspaceAccess } from '../hooks/useClubWorkspaceAccess';
 import { getClubManagementCopy } from '../utils/clubManagementCopy';
 
@@ -109,9 +108,9 @@ const ClubLogin = () => {
                                             {...register("agreeTA", { required: "您需要同意該協議以登錄賬號。" })} />
                                         <span className={"opacity-80 font-bold"}>
                                             {t(`User_Agreement_Preamble`)}
-                                            <Link href={"/user_agreement"} className={"site-nav-link text-sky-700 dark:text-sky-300"}>
-                                                {`《ARK ALL ${t("User_Agreement")}》`}
-                                            </Link>
+                                            <a href={i18n.resolvedLanguage === 'en' ? '/terms?language=en-US' : '/terms'} target="_blank" rel="noopener noreferrer" className={"site-nav-link text-sky-700 dark:text-sky-300"}>
+                                                {`《ARK ALL ${t("Terms")}》`}
+                                            </a>
                                         </span>
                                     </label>
                                     {errors.agreeTA && (

@@ -28,6 +28,9 @@ module.exports = {
         source: '/api/v2/admin/:path*',
         destination: 'http://127.0.0.1:8019/api/v2/admin/:path*',
       }, {
+        source: '/api/v2/policies/read/terms',
+        destination: 'http://127.0.0.1:8019/api/v2/policies/read/terms',
+      }, {
         source: '/:document(terms|privacy|guidelines)',
         destination: 'http://127.0.0.1:8019/:document',
       }] : []),
