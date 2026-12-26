@@ -53,7 +53,7 @@ const AppLinkLanding = ({
 
   const copyLink = async () => {
     const url =
-      typeof window !== "undefined"
+      link?.type !== "wiki" && typeof window !== "undefined"
         ? window.location.href
         : `https://umall.one${canonicalPath}`;
     try {
@@ -183,8 +183,8 @@ export default AppLinkLanding;
 
 export async function getServerSideProps(context) {
   const { slug } = context.params || {};
-  const { invite } = context.query || {};
-  const link = parseAppPath(slug, { invite });
+  const { invite, isWiki, focusWikiSection } = context.query || {};
+  const link = parseAppPath(slug, { invite, isWiki, focusWikiSection });
   const { displayTitle, seoTitle, seoDescription } = getAppLinkSeoCopy(link);
 
   return {

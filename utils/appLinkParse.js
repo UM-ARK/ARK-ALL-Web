@@ -1,3 +1,6 @@
+import { ARK_WIKI_INDEX_ID, HARBOR_TOPIC_WEB } from "./pathMap";
+import { wikiTopicById, wikiTopicByTitle } from "./wikiTopics";
+
 /**
  * 解析 ARK ALL Universal Link / App Link 路徑。
  *
@@ -12,7 +15,7 @@
  * 「繼續在網頁查看」僅用於 harbor、wiki；課程不提供。
  *
  * @param {string[]|string|undefined} slug Next.js catch-all 參數
- * @param {{ invite?: string|string[] }|undefined} query URL query（如 invite）
+ * @param {{ invite?: string|string[], isWiki?: string|string[], focusWikiSection?: string|string[] }|undefined} query
  * @returns {null | {
  *   type: 'course'|'club'|'event'|'team'|'harbor'|'wiki',
  *   titleKey: string,
@@ -25,8 +28,6 @@
  */
 
 const DEEP_LINK_SCHEME = "one.umall://";
-const HARBOR_TOPIC_WEB = "https://harbor.umall.one/t/topic/";
-const WIKI_PAGE_WEB = "https://wiki.umall.one/wiki/";
 
 function toSlugArray(slug) {
   if (!slug) return [];
@@ -46,9 +47,24 @@ function buildDeepLink(httpsPath) {
   return `${DEEP_LINK_SCHEME}${httpsPath.replace(/^\//, "")}`;
 }
 
+function wikiLink(topic, section) {
+  const topicId = topic?.id ?? ARK_WIKI_INDEX_ID;
+  const sectionQuery = topic && section ? `&focusWikiSection=${encodeURIComponent(section)}` : "";
+  const httpsPath = `/app/harbor/topic/${topicId}?isWiki=1${sectionQuery}`;
+  return {
+    type: "wiki",
+    titleKey: "App_link_wiki_title",
+    titleParams: { title: topic?.title ?? "" },
+    descKey: "App_link_wiki_desc",
+    httpsPath,
+    deepLink: buildDeepLink(httpsPath),
+    webUrl: `${HARBOR_TOPIC_WEB}${topicId}`,
+  };
+}
+
 /**
  * @param {string[]|string|undefined} slug
- * @param {{ invite?: string|string[] }|undefined} query
+ * @param {{ invite?: string|string[], isWiki?: string|string[], focusWikiSection?: string|string[] }|undefined} query
  */
 export function parseAppPath(slug, query) {
   const parts = toSlugArray(slug);
@@ -123,6 +139,12 @@ export function parseAppPath(slug, query) {
   ) {
     const topicId = parts[2];
     const postNumber = parts[3];
+    if (!postNumber && firstQueryValue(query?.isWiki) === "1") {
+      const topic = wikiTopicById(topicId);
+      if (topic || topicId === String(ARK_WIKI_INDEX_ID)) {
+        return wikiLink(topic, firstQueryValue(query?.focusWikiSection));
+      }
+    }
     const httpsPath = postNumber
       ? `/app/harbor/topic/${topicId}/${postNumber}`
       : `/app/harbor/topic/${topicId}`;
@@ -144,8 +166,8 @@ export function parseAppPath(slug, query) {
     };
   }
 
-  // wiki/:pageTitle+
-  if (parts[0] === "wiki" && parts.length >= 2) {
+  // 舊分享連結沿用標題，網頁及 App 均開啟遷移後的話題。
+  if (parts[0] === "wiki") {
     const rawSegments = parts.slice(1);
     const pageTitle = rawSegments
       .map((segment) => {
@@ -156,23 +178,7 @@ export function parseAppPath(slug, query) {
         }
       })
       .join("/");
-    if (!pageTitle) return null;
-
-    const httpsPath = `/app/wiki/${rawSegments
-      .map((s) => encodeURIComponent(s))
-      .join("/")}`;
-    const displayTitle = pageTitle.replace(/_/g, " ");
-    const wikiTitleForUrl = pageTitle.replace(/ /g, "_");
-
-    return {
-      type: "wiki",
-      titleKey: "App_link_wiki_title",
-      titleParams: { title: displayTitle },
-      descKey: "App_link_wiki_desc",
-      httpsPath,
-      deepLink: buildDeepLink(httpsPath),
-      webUrl: `${WIKI_PAGE_WEB}${encodeURIComponent(wikiTitleForUrl)}`,
-    };
+    return wikiLink(wikiTopicByTitle(pageTitle));
   }
 
   return null;
@@ -235,10 +241,17 @@ export function getAppLinkSeoCopy(link) {
         seoDescription: "在 ARK ALL 開啟此職涯港討論。",
       };
     case "wiki":
+      if (!p.title) {
+        return {
+          displayTitle: "方舟百科目錄",
+          seoTitle: "方舟百科目錄 · ARK ALL",
+          seoDescription: "在方舟百科目錄按分類查找課程、選課及校園生活資訊。",
+        };
+      }
       return {
-        displayTitle: `Wiki · ${p.title}`,
-        seoTitle: `${p.title} · ARK Wiki`,
-        seoDescription: "在網頁或 ARK ALL 閱讀此 Wiki 條目。",
+        displayTitle: `方舟百科 · ${p.title}`,
+        seoTitle: `${p.title} · 方舟百科`,
+        seoDescription: "在網頁或 ARK ALL 閱讀這篇方舟百科條目。",
       };
     default:
       return {

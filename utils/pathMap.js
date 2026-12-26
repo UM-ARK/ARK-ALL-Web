@@ -31,17 +31,13 @@ export const GITHUB_UPDATE_PLAN = GITHUB_FRONT_BASE + 'issues';
 
 export const GITHUB_ACTIVITY = GITHUB_FRONT_BASE + 'activity';
 
-export const ARK_WIKI = 'https://wiki.umall.one';
+export const HARBOR_TOPIC_WEB = 'https://harbor.umall.one/t/topic/';
 
-export const ARK_WIKI_SEARCH = ARK_WIKI + '/wiki/Special:Search?search=';
+export const ARK_WIKI_INDEX_ID = 1067;
+export const ARK_WIKI_ABOUT_ARK_ID = 954;
 
-export const ARK_WIKI_ABOUT_ARK = ARK_WIKI + '/wiki/ARK_ALL';
-
-export const ARK_WIKI_PAGE = ARK_WIKI + '/wiki/';
-
-export const ARK_WIKI_RANDOM_PAGE = ARK_WIKI + '/wiki/Special:Random';
-
-export const ARK_WIKI_RANDOM_TITLE = ARK_WIKI + '/api.php?action=query&format=json&list=random&rnlimit=1&rnnamespace=0';
+export const ARK_WIKI = HARBOR_TOPIC_WEB + ARK_WIKI_INDEX_ID;
+export const ARK_WIKI_ABOUT_ARK = HARBOR_TOPIC_WEB + ARK_WIKI_ABOUT_ARK_ID;
 
 export const OFFICIAL_COURSE_SEARCH = 'https://isw.umac.mo/siwci/faces/courseDetailUG?courseCode=';
 

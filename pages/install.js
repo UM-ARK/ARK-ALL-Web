@@ -4,7 +4,7 @@ import Container from "../components/container";
 import { ARKMain } from "../components/uiComponents/ContentBlock";
 import DownloadButtons from "../components/limited/DownloadButtons";
 import { useTranslation } from "react-i18next";
-import { APPSTORE_URL, BASE_HOST, PLAYSTORE_URL, WEBAPP_URL } from "../utils/pathMap";
+import { APPSTORE_URL, ARK_WIKI_ABOUT_ARK, BASE_HOST, PLAYSTORE_URL, WEBAPP_URL } from "../utils/pathMap";
 import AppPublicStats from "../components/AppPublicStats";
 import { fetchAppPublicStats } from "../lib/appPublicStats";
 import WebAppEntry from "../components/WebAppEntry";
@@ -81,7 +81,7 @@ const install = ({ appPublicStats }) => {
             </div>
             <div className="flex flex-wrap gap-4 mt-4">
               <a
-                href="https://wiki.umall.one/wiki/ARK_ALL"
+                href={ARK_WIKI_ABOUT_ARK}
                 target="_blank"
                 rel="noopener"
                 className="site-nav-link inline-flex items-center gap-1"

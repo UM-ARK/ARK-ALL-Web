@@ -12,6 +12,7 @@ import {
   HeartIcon, InstagramLogoIcon, MapPinIcon,
 } from '@phosphor-icons/react';
 import { useClubWorkspaceAccess } from "../hooks/useClubWorkspaceAccess";
+import { ARK_WIKI } from "../utils/pathMap";
 
 export default function Footer({ selected = undefined }) {
   const { t } = useTranslation();
@@ -31,9 +32,9 @@ export default function Footer({ selected = undefined }) {
       color: "text-[#E6536C] dark:text-[#FB7185]"
     },
     {
-      index: "Wiki",
-      value: "wiki.umall.one",
-      link: "https://wiki.umall.one",
+      index: t("Wiki_name"),
+      value: t("Wiki_index"),
+      link: ARK_WIKI,
       icon: GlobeHemisphereWestIcon,
       color: "text-themeColor dark:text-[#4A9CDE]"
     },
